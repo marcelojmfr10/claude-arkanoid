@@ -1,29 +1,33 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Este archivo orienta a Claude Code (claude.ai/code) cuando trabaja con el código de este repositorio.
 
-## Project
+## Proyecto
 
-Arkanoid game in plain HTML, CSS and JavaScript with **zero third-party dependencies**: no frameworks, libraries, CDN links or build step. ESLint is the only exception, for development only; never import from `node_modules` in game code. Run `npm run lint` after changing JavaScript.
+Juego de Arkanoid en HTML, CSS y JavaScript puros, con **cero dependencias de terceros**: sin frameworks, librerías, enlaces a CDN ni paso de compilación. ESLint es la única excepción, solo para desarrollo; nunca importes desde `node_modules` en el código del juego. Ejecuta `npm run lint` después de cambiar JavaScript.
 
-JavaScript uses ES modules, which browsers block over `file://`. Serve the repo root with `py -m http.server 8000` (`python` is not on PATH on the Windows dev machine).
+El JavaScript usa módulos ES, que los navegadores bloquean con `file://`. Sirve la raíz del repositorio con `py -m http.server 8000` (`python` no está en el PATH de la máquina de desarrollo Windows).
 
-## Workflow
+## Flujo de trabajo
 
-- Large features go through a spec: `/spec` writes `specs/NN-slug.md`, then `/spec-impl` implements it. Only the user can start these skills, so suggest `/spec` instead of coding a large feature directly. Small changes need no spec.
-- Only the user marks a spec as approved.
-- Spec branches (`spec-NN-slug`) start from and merge into `spec-driven-design`, not `main`. `/spec-impl` branches from the current HEAD, so check the current branch first.
-- Always reply to the user in Spanish. This applies to conversation only, not to files or commits.
-- Write in-game text in Spanish. Write specs, code comments and commit messages in English. Commit subjects are imperative, without Conventional Commits prefixes.
+- Las funcionalidades grandes pasan por una spec: `/spec` escribe `specs/NN-slug.md` y después `/spec-impl` la implementa. Solo el usuario puede iniciar estas skills, así que sugiere `/spec` en vez de programar directamente una funcionalidad grande. Los cambios pequeños no necesitan spec.
+- Solo el usuario marca una spec como aprobada.
+- Las ramas de specs (`spec-NN-slug`) parten de `spec-driven-design` y se fusionan en ella, no en `main`. `/spec-impl` crea la rama desde el HEAD actual, así que comprueba antes la rama actual.
+
+## Idioma
+
+- Responde siempre al usuario en español.
+- Escribe en español la documentación (`CLAUDE.md`, `README.md`), las specs y los textos visibles del juego.
+- Escribe en inglés todo el código, incluidos los nombres y los comentarios, y los mensajes de commit. El asunto del commit va en imperativo, sin prefijos de Conventional Commits.
 
 ## Sprites (`assets/spritesheet.js`)
 
-- It is still a classic script with no exports. Before importing it from a module, add `export` and remove its override block in `eslint.config.js`.
-- The image path `assets/spritesheet-breakout.png` resolves against the page URL, so the HTML page must be at the repo root.
-- Block color names do not match the artwork: `cyan` looks green, `green` looks blue, `magenta` looks purple and `hotpink` looks orange.
-- `gray` has no explosion frames of its own in the sheet; it reuses the `red` ones.
-- `drawSprite` silently draws nothing for an unknown name or before `loadSpritesheet` finishes. Block names take a prefix: `block_red`.
+- Todavía es un script clásico sin exports. Antes de importarlo desde un módulo, añade `export` y elimina su bloque de excepción en `eslint.config.js`.
+- La ruta de la imagen `assets/spritesheet-breakout.png` se resuelve respecto a la URL de la página, así que la página HTML debe estar en la raíz del repositorio.
+- Los nombres de color de los bloques no coinciden con los gráficos: `cyan` se ve verde, `green` se ve azul, `magenta` se ve morado y `hotpink` se ve naranja.
+- `gray` no tiene fotogramas de explosión propios en la hoja; reutiliza los de `red`.
+- `drawSprite` no dibuja nada, sin avisar, si el nombre es desconocido o si `loadSpritesheet` no ha terminado. Los nombres de bloque llevan prefijo: `block_red`.
 
 ## Skills
 
-`spec` and `spec-impl` are third-party, pinned in `skills-lock.json`. Git tracks them in both `.agents/skills/` and `.claude/skills/`; keep the two copies identical.
+`spec` y `spec-impl` son de terceros y sus versiones están fijadas en `skills-lock.json`. Git las registra tanto en `.agents/skills/` como en `.claude/skills/`; mantén idénticas las dos copias.
